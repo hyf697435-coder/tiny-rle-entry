@@ -1,2 +1,2 @@
-({MAKEFUN_INPUT_DIR:d='/input',MAKEFUN_OUTPUT_DIR:o='/output'}=process.env);f=require('fs');[g]=f.globSync(d+'/*.in');s=(''+f.readFileSync(g)).split(/\r?\n/)
-f.writeFileSync(o+'/'+g.slice(d.length+1,-2)+'out',s.splice(1,s[0]).map(x=>x.replace(/(.)\1*/g,m=>m.length+m[0])).join('\n'))
+f=require('fs');[g]=f.readdirSync('/input')
+f.writeFileSync('/output/'+g.slice(0,-2)+'out',f.readFileSync('/input/'+g,'utf8').replace(/.*\n/,'').replace(/([A-Z])\1*/g,m=>m.length+m[0]))
